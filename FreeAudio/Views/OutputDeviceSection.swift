@@ -18,7 +18,7 @@ struct OutputDeviceSection: View {
                 }
                 DeviceVolumeRow()
             } else {
-                Text(L("Çıkış aygıtı bulunamadı", "No output device found"))
+                Text(L("Çıkış aygıtı bulunamadı", "No output device found", "未找到输出设备"))
                     .font(.caption)
                     .foregroundColor(.secondary)
                     .padding(.horizontal, 12)
@@ -59,9 +59,9 @@ struct OutputDeviceRow: View {
             isExpanded.toggle()
         }
         .onHover { isHovered = $0 }
-        .help(L("Çıkış aygıtını değiştirmek için tıklayın", "Click to change the output device"))
-        .accessibilityLabel(L("Çıkış aygıtı: \(device.name)", "Output device: \(device.name)"))
-        .accessibilityHint(L("Aygıt listesini açar veya kapatır", "Opens or closes the device list"))
+        .help(L("Çıkış aygıtını değiştirmek için tıklayın", "Click to change the output device", "点击切换输出设备"))
+        .accessibilityLabel(L("Çıkış aygıtı: \(device.name)", "Output device: \(device.name)", "输出设备：\(device.name)"))
+        .accessibilityHint(L("Aygıt listesini açar veya kapatır", "Opens or closes the device list", "展开或折叠设备列表"))
         .accessibilityAddTraits(.isButton)
     }
 }
@@ -98,15 +98,15 @@ struct DeviceListRow: View {
                 .lineLimit(1)
                 .truncationMode(.tail)
             if !device.hasHardwareVolume || forcedSoftware {
-                Badge(text: L("Yazılım", "Software"), color: .orange)
+                Badge(text: L("Yazılım", "Software", "软件音量"), color: .orange)
                     .help(device.hasHardwareVolume
-                          ? L("Bu aygıt için yazılım ses düzeyi seçildi", "Software volume is selected for this device")
+                          ? L("Bu aygıt için yazılım ses düzeyi seçildi", "Software volume is selected for this device", "此设备已启用软件音量")
                           : L("Bu aygıtın donanım ses denetimi yok; FreeAudio yazılım ses düzeyi sağlar",
-                              "This device has no hardware volume control; FreeAudio provides software volume"))
+                              "This device has no hardware volume control; FreeAudio provides software volume", "此设备不支持硬件音量调节，FreeAudio 提供软件音量调节"))
             }
             Spacer()
             if isCurrent {
-                Text(L("Geçerli", "Current"))
+                Text(L("Geçerli", "Current", "当前"))
                     .font(.caption)
                     .foregroundColor(.blue)
             }
@@ -122,14 +122,14 @@ struct DeviceListRow: View {
         .onHover { isHovered = $0 }
         .contextMenu {
             if device.hasHardwareVolume {
-                Toggle(L("Yazılım ses düzeyini kullan", "Use Software Volume"), isOn: Binding(
+                Toggle(L("Yazılım ses düzeyini kullan", "Use Software Volume", "使用软件音量"), isOn: Binding(
                     get: { forcedSoftware },
                     set: { DeviceVolumeService.shared.setForceSoftware($0, for: device) }
                 ))
             }
         }
-        .help(isCurrent ? L("Geçerli çıkış aygıtı", "Current output device") : L("Bu aygıta geç", "Switch to this device"))
-        .accessibilityLabel(isCurrent ? L("\(device.name), geçerli", "\(device.name), current") : device.name)
+        .help(isCurrent ? L("Geçerli çıkış aygıtı", "Current output device", "当前输出设备") : L("Bu aygıta geç", "Switch to this device", "切换到此设备"))
+        .accessibilityLabel(isCurrent ? L("\(device.name), geçerli", "\(device.name), current", "\(device.name)，当前设备") : device.name)
         .accessibilityAddTraits(isCurrent ? [.isButton, .isSelected] : .isButton)
     }
 }
@@ -180,7 +180,7 @@ struct DeviceVolumeRow: View {
                     .fill(isSoftware ? Color.orange : Color.green)
                     .frame(width: 5, height: 5)
                     .accessibilityHidden(true)
-                Text(isSoftware ? L("Yazılım", "Software") : L("Donanım", "Hardware"))
+                Text(isSoftware ? L("Yazılım", "Software", "软件音量") : L("Donanım", "Hardware", "硬件音量"))
                     .font(.caption2)
                     .foregroundColor(isSoftware ? .orange : .green)
             }
@@ -188,8 +188,8 @@ struct DeviceVolumeRow: View {
             .padding(.top, 2)
             .help(isSoftware
                   ? L("Bu aygıtın kullanılabilir donanım ses denetimi yok. FreeAudio ses düzeyini yazılımla ayarlar ve bu aygıt için ses tuşlarını yönetir.",
-                      "This device has no usable hardware volume control. FreeAudio sets its level in software and handles the volume keys for it.")
-                  : L("Ses düzeyi doğrudan aygıtta ayarlanır", "Volume is set on the device itself"))
+                      "This device has no usable hardware volume control. FreeAudio sets its level in software and handles the volume keys for it.", "此设备没有可用的硬件音量调节。FreeAudio 通过软件调节音量并接管音量键。")
+                  : L("Ses düzeyi doğrudan aygıtta ayarlanır", "Volume is set on the device itself", "直接在设备上调节音量"))
             .accessibilityElement(children: .combine)
 
             HStack(spacing: 6) {
@@ -203,8 +203,8 @@ struct DeviceVolumeRow: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(!volume.canMute)
-                .help(volume.isMuted ? L("Sesi aç", "Unmute") : L("Sesi kapat", "Mute"))
-                .accessibilityLabel(volume.isMuted ? L("Sesi aç", "Unmute") : L("Sesi kapat", "Mute"))
+                .help(volume.isMuted ? L("Sesi aç", "Unmute", "取消静音") : L("Sesi kapat", "Mute", "静音"))
+                .accessibilityLabel(volume.isMuted ? L("Sesi aç", "Unmute", "取消静音") : L("Sesi kapat", "Mute", "静音"))
 
                 VolumeSlider(percent: $localPercent, range: 0...100) { editing in
                     isDragging = editing
@@ -222,9 +222,9 @@ struct DeviceVolumeRow: View {
                     // Drags, arrow keys and VoiceOver all land here; syncing from the device is no change.
                     if abs(newValue - volume.volume * 100) >= 0.05 { volume.setVolume(newValue / 100) }
                 }
-                .accessibilityLabel(L("Çıkış ses düzeyi", "Output volume"))
+                .accessibilityLabel(L("Çıkış ses düzeyi", "Output volume", "输出音量"))
                 .accessibilityValue("\(Int(localPercent.rounded()))%")
-                .help(L("Ses düzeyini ayarlamak için sürükleyin", "Drag to adjust the volume"))
+                .help(L("Ses düzeyini ayarlamak için sürükleyin", "Drag to adjust the volume", "拖动以调节音量"))
 
                 Image(systemName: "speaker.wave.3.fill")
                     .font(.caption)

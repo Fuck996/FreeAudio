@@ -2,6 +2,10 @@
 
 All notable changes to FreeAudio are documented here.
 
+## v2.2 Chinese localization fork
+- Added Simplified Chinese to the language picker, with Chinese system locale as the default for new installs.
+- Preserved Turkish and English, and pointed release checks at the fork.
+
 ---
 
 ## v2.2 (2026-11-08)

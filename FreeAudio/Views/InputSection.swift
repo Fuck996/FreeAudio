@@ -10,8 +10,8 @@ struct InputSection: View {
             ExpandableRow(
                 icon: "mic.fill",
                 iconColor: .pink,
-                label: L("Giriş", "Input"),
-                subtitle: devices.defaultInput?.name ?? L("Yok", "None"),
+                label: L("Giriş", "Input", "输入"),
+                subtitle: devices.defaultInput?.name ?? L("Yok", "None", "无"),
                 isExpanded: $isExpanded
             )
             if isExpanded {
@@ -46,7 +46,7 @@ struct InputDeviceRow: View {
                 .truncationMode(.tail)
             Spacer()
             if isCurrent {
-                Text(L("Geçerli", "Current"))
+                Text(L("Geçerli", "Current", "当前"))
                     .font(.caption)
                     .foregroundColor(.pink)
             }
@@ -60,8 +60,8 @@ struct InputDeviceRow: View {
             DeviceService.shared.setDefaultInput(device)
         }
         .onHover { isHovered = $0 }
-        .help(isCurrent ? L("Geçerli giriş aygıtı", "Current input device") : L("Bu mikrofona geç", "Switch to this microphone"))
-        .accessibilityLabel(isCurrent ? L("\(device.name), geçerli giriş", "\(device.name), current input") : device.name)
+        .help(isCurrent ? L("Geçerli giriş aygıtı", "Current input device", "当前输入设备") : L("Bu mikrofona geç", "Switch to this microphone", "切换到此麦克风"))
+        .accessibilityLabel(isCurrent ? L("\(device.name), geçerli giriş", "\(device.name), current input", "\(device.name)，当前输入设备") : device.name)
         .accessibilityAddTraits(isCurrent ? [.isButton, .isSelected] : .isButton)
     }
 }
@@ -87,8 +87,8 @@ struct InputLevelRow: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(!input.canMute)
-                .help(input.isMuted ? L("Mikrofonu aç", "Unmute microphone") : L("Mikrofonu kapat", "Mute microphone"))
-                .accessibilityLabel(input.isMuted ? L("Mikrofonu aç", "Unmute microphone") : L("Mikrofonu kapat", "Mute microphone"))
+                .help(input.isMuted ? L("Mikrofonu aç", "Unmute microphone", "取消麦克风静音") : L("Mikrofonu kapat", "Mute microphone", "麦克风静音"))
+                .accessibilityLabel(input.isMuted ? L("Mikrofonu aç", "Unmute microphone", "取消麦克风静音") : L("Mikrofonu kapat", "Mute microphone", "麦克风静音"))
 
                 VolumeSlider(percent: $localPercent, range: 0...100) { editing in
                     isDragging = editing
@@ -107,10 +107,10 @@ struct InputLevelRow: View {
                     // Drags, arrow keys and VoiceOver all land here; syncing from the device is no change.
                     if abs(newValue - input.volume * 100) >= 0.05 { input.setVolume(newValue / 100) }
                 }
-                .accessibilityLabel(L("Giriş düzeyi", "Input level"))
+                .accessibilityLabel(L("Giriş düzeyi", "Input level", "输入音量"))
                 .accessibilityValue("\(Int(localPercent.rounded()))%")
-                .help(input.canSetVolume ? L("Mikrofon giriş düzeyi", "Microphone input level")
-                                         : L("Bu aygıtın giriş düzeyi ayarlanamıyor", "This device's input level can't be changed"))
+                .help(input.canSetVolume ? L("Mikrofon giriş düzeyi", "Microphone input level", "麦克风输入音量")
+                                         : L("Bu aygıtın giriş düzeyi ayarlanamıyor", "This device's input level can't be changed", "此设备的输入音量无法调节"))
 
                 Text("\(Int(localPercent.rounded()))%")
                     .font(.caption)
@@ -121,7 +121,7 @@ struct InputLevelRow: View {
                     .opacity(input.canSetVolume ? 1 : 0.4)
             }
             if !input.canSetVolume {
-                Text(L("Bu aygıtın giriş düzeyi ayarlanamıyor", "This device's input level can't be changed"))
+                Text(L("Bu aygıtın giriş düzeyi ayarlanamıyor", "This device's input level can't be changed", "此设备的输入音量无法调节"))
                     .font(.caption2)
                     .foregroundColor(.secondary)
                     .padding(.leading, 22)

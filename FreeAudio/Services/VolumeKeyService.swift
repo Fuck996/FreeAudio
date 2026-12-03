@@ -49,7 +49,7 @@ final class VolumeKeyService: ObservableObject, @unchecked Sendable {
     /// macOS 27, FreeAudio's minimum).
     static var permissionSettingsPath: String {
         L("Gizlilik ve Güvenlik → Aygıt Denetimi ve Veri Erişimi",
-          "Privacy & Security → Device Control and Data Access")
+          "Privacy & Security → Device Control and Data Access", "隐私与安全性 → 设备控制与数据访问")
     }
 
     /// Starts the tap if it isn't running (e.g. after Accessibility was granted).
